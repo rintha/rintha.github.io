@@ -3,554 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rintha — Graphic Designer · Retail, E-commerce & CRM</title>
-<meta name="description" content="Portfolio of Rintha — graphic designer at Majid Al Futtaim, crafting e-commerce campaigns, CRM journeys and print for Carrefour across the UAE.">
+<title>Rintha P — Graphic & Visual Designer · Web Designer · Frontend Developer</title>
+<meta name="description" content="Portfolio of Rinthap — graphic and visual designer, web designer and frontend developer working across campaigns, e-commerce, CRM and digital experiences.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232E5BFF'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23FFFFFF' font-family='Arial,Helvetica,sans-serif' font-weight='700'%3ER%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-/* ================================================================
-   RINTHA — GRAPHIC DESIGN PORTFOLIO
-   Palette: white · near-black ink · ultramarine accent
-   Type:    Space Grotesk (display) · Inter (text & labels)
-            local Archivo kept as offline fallback
-   ================================================================ */
-
-@font-face {
-  font-family: 'Archivo';
-  src: url('assets/fonts/archivo-var.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-:root {
-  --bg:          #FFFFFF;
-  --bg-soft:     #F6F7F9;
-  --media:       #F1F3F6;
-  --ink:         #0E1116;
-  --ink-soft:    #5A6472;
-  --line:        #E6E8EC;
-  --line-strong: #CFD4DC;
-  --accent:      #2E5BFF;
-  --accent-deep: #1E42D6;
-  --display: 'Space Grotesk', 'Archivo', system-ui, 'Segoe UI', sans-serif;
-  --sans: 'Inter', 'Archivo', system-ui, 'Segoe UI', sans-serif;
-  --wrap: 1280px;
-  --gutter: clamp(20px, 4vw, 56px);
-  --r-card: 16px;
-  --r-media: 9px;
-  color-scheme: light;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html {
-  scroll-padding-top: 92px;
-}
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.7;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-::selection { background: var(--accent); color: #fff; }
-
-img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; background: none; border: 0; cursor: pointer; color: inherit; }
-
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-/* --- primitives --------------------------------------------------- */
-.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: .74rem;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.eyebrow::before {
-  content: "";
-  width: 22px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
-}
-
-.section { padding-block: clamp(72px, 9vw, 128px); border-top: 1px solid var(--line); }
-
-.section-head { display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: clamp(36px, 5vw, 64px); }
-.section-head h2 {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-  line-height: 1.06;
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-.section-head h2 em { font-style: normal; color: var(--accent); }
-.section-head .eyebrow { width: 100%; margin-bottom: 14px; }
-.section-head p { max-width: 46ch; color: var(--ink-soft); font-size: .97rem; line-height: 1.75; }
-
-/* --- header -------------------------------------------------------- */
-.site-head {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid transparent;
-  transition: border-color .3s ease;
-}
-.site-head.scrolled { border-bottom-color: var(--line); }
-.site-head .bar {
-  display: flex; align-items: center; justify-content: space-between;
-  height: 70px;
-}
-.wordmark {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: -.01em;
-}
-.wordmark .dot { color: var(--accent); }
-.site-nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); }
-.site-nav a.navlink {
-  font-size: .89rem; font-weight: 500;
-  color: var(--ink-soft);
-  padding: 6px 0;
-  border-bottom: 1px solid transparent;
-  transition: color .25s, border-color .25s;
-}
-.site-nav a.navlink:hover { color: var(--ink); border-bottom-color: var(--accent); }
-.btn-pill {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-size: .85rem; font-weight: 600;
-  background: var(--ink); color: #fff;
-  padding: 10px 20px; border-radius: 999px;
-  transition: background .25s, transform .25s;
-}
-.btn-pill:hover { background: var(--accent); transform: translateY(-1px); }
-@media (max-width: 760px) {
-  .site-nav a.navlink { display: none; }
-  .site-nav a.navlink[href="#work"] { display: inline-block; }
-}
-
-/* --- hero ----------------------------------------------------------- */
-.hero { position: relative; padding-top: clamp(150px, 19vh, 210px); padding-bottom: clamp(40px, 6vw, 72px); }
-.hero .eyebrow { margin-bottom: clamp(26px, 4vw, 44px); }
-.hero-title {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(2.75rem, 8vw, 6.5rem);
-  line-height: 1.02;
-  letter-spacing: -.03em;
-  max-width: 13ch;
-}
-.hero-title .line { display: block; }
-.hero-title em { font-style: normal; color: var(--accent); }
-.hero-title .pill {
-  display: inline-block;
-  width: 1.55em; height: .56em;
-  border-radius: 999px;
-  overflow: hidden;
-  vertical-align: baseline;
-  transform: translateY(.05em) rotate(-2deg);
-  border: 1px solid var(--line);
-  background: var(--media);
-}
-.hero-title .line:last-child .pill { transform: translateY(.05em) rotate(2deg); }
-.hero-title .pill img { width: 100%; height: 100%; object-fit: cover; }
-.hero-sub {
-  margin-top: clamp(28px, 4vw, 40px);
-  max-width: 54ch;
-  color: var(--ink-soft);
-  font-size: 1.05rem;
-}
-.hero-sub strong { color: var(--ink); font-weight: 600; }
-.hero-meta {
-  margin-top: clamp(30px, 4.4vw, 48px);
-  display: flex; flex-wrap: wrap; gap: 14px 34px; align-items: center;
-  font-size: .76rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.hero-meta .avail { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-weight: 600; }
-.hero-meta .avail .dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(46,91,255,.35);} 55% { box-shadow: 0 0 0 7px rgba(46,91,255,0);} }
-.hero-stats {
-  margin-top: clamp(44px, 6vw, 72px);
-  border-top: 1px solid var(--line);
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  max-width: 720px;
-}
-.hero-stats .stat { padding: 20px 26px 0 0; }
-.hero-stats .num {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1;
-  letter-spacing: -.02em;
-}
-.hero-stats .num sup { font-size: .5em; color: var(--accent); }
-.hero-stats .lbl { margin-top: 8px; font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); }
-@media (max-width: 560px) { .hero-stats { grid-template-columns: 1fr; } .hero-stats .stat { padding-top: 14px; } }
-
-.spine {
-  position: absolute; top: 190px; right: calc(var(--gutter) * .45);
-  writing-mode: vertical-rl;
-  font-size: .68rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--ink-soft);
-  opacity: .7;
-}
-.spine::after {
-  content: ""; display: block; width: 1px; height: 90px;
-  background: var(--line-strong); margin: 18px auto 0;
-}
-@media (max-width: 1180px) { .spine { display: none; } }
-
-/* hero load sequence */
-@media (prefers-reduced-motion: no-preference) {
-  .rise { opacity: 0; transform: translateY(26px); animation: rise .9s cubic-bezier(.2,.65,.25,1) forwards; }
-  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .2s; }
-  .rise.d3 { animation-delay: .32s; } .rise.d4 { animation-delay: .46s; }
-  .rise.d5 { animation-delay: .6s; }  .rise.d6 { animation-delay: .74s; }
-  @keyframes rise { to { opacity: 1; transform: none; } }
-}
-
-/* --- ticker --------------------------------------------------------- */
-.ticker {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-soft);
-  overflow: hidden;
-  padding-block: 15px;
-  display: flex;
-  user-select: none;
-}
-.ticker .belt {
-  display: flex; flex-shrink: 0; align-items: center;
-  min-width: 100%;
-  gap: 0;
-  animation: belt 42s linear infinite;
-}
-.ticker span {
-  font-size: .74rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase;
-  color: var(--ink-soft);
-  white-space: nowrap;
-  padding-inline: 26px;
-}
-.ticker .star { color: var(--accent); padding-inline: 0; }
-@keyframes belt { to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .ticker .belt { animation: none; } }
-
-/* --- work ----------------------------------------------------------- */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters .fbtn {
-  font-size: .84rem; font-weight: 500;
-  color: var(--ink-soft);
-  background: var(--bg);
-  border: 1px solid var(--line);
-  padding: 8px 17px; border-radius: 999px;
-  transition: color .2s, border-color .2s, background .2s;
-}
-.filters .fbtn:hover { color: var(--ink); border-color: var(--line-strong); }
-.filters .fbtn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-
-.plate {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: var(--r-card);
-  padding: 8px;
-  box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
-  transition: transform .45s cubic-bezier(.2,.65,.25,1), box-shadow .45s, border-color .45s;
-}
-.plate[data-hidden] { display: none; }
-a.plate-link { display: block; cursor: zoom-in; }
-.plate:hover {
-  transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: 0 20px 44px -20px rgba(16, 24, 40, .22);
-}
-.plate-media { overflow: hidden; border-radius: var(--r-media); background: var(--media); }
-.plate-media img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform .8s cubic-bezier(.2,.65,.25,1);
-}
-.plate:hover .plate-media img { transform: scale(1.028); }
-.plate-cap { display: flex; gap: 14px; align-items: baseline; padding: 14px 8px 8px; }
-.plate-cap .idx {
-  font-family: var(--display); font-weight: 600;
-  color: var(--accent); font-size: .82rem;
-  min-width: 2ch;
-}
-.plate-cap .t { font-size: .93rem; font-weight: 600; line-height: 1.35; }
-.plate-cap .m { display: block; font-size: .8rem; font-weight: 400; color: var(--ink-soft); margin-top: 2px; }
-.plate-cap .go {
-  margin-left: auto; align-self: center;
-  font-size: 1rem; color: var(--ink-soft);
-  transition: transform .3s, color .3s;
-}
-.plate:hover .go { transform: translate(3px, -3px); color: var(--accent); }
-
-.feature-plate { margin-bottom: 28px; }
-.feature-plate .plate-media img { aspect-ratio: 2464 / 560; }
-@media (max-width: 700px) { .feature-plate .plate-media img { aspect-ratio: 16/7; } }
-
-.masonry { columns: 3; column-gap: 28px; }
-.masonry .plate { break-inside: avoid; margin-bottom: 28px; }
-@media (max-width: 1023px) { .masonry { columns: 2; } }
-@media (max-width: 620px)  { .masonry { columns: 1; } }
-
-/* reserved / placeholder plates */
-.ph .ph-media {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-  border: 1px dashed var(--line-strong);
-  background: var(--bg-soft);
-}
-.ph .ph-mark { font-size: 1.5rem; font-weight: 500; color: var(--accent); opacity: .85; }
-.ph .ph-chip {
-  font-size: .66rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
-  background: var(--bg);
-  padding: 6px 14px; border-radius: 999px;
-}
-.ph:hover { transform: none; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); border-color: var(--line); }
-
-/* --- capabilities ---------------------------------------------------- */
-.caps {
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-.cap {
-  background: var(--bg-soft);
-  border-radius: var(--r-card);
-  padding: clamp(26px, 3.6vw, 44px);
-}
-.cap h3 {
-  font-family: var(--display); font-weight: 600;
-  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
-  line-height: 1.2;
-  letter-spacing: -.015em;
-}
-.cap h3 em { font-style: normal; color: var(--accent); }
-.cap .note { margin-top: 8px; color: var(--ink-soft); font-size: .93rem; }
-.cap .chips { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-  font-size: .8rem; font-weight: 500;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  padding: 7px 14px; border-radius: 999px;
-  color: var(--ink);
-  white-space: nowrap;
-}
-@media (max-width: 860px) { .caps { grid-template-columns: 1fr; } }
-
-/* --- brands ----------------------------------------------------------- */
-.brands-flow {
-  font-family: var(--display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
-  line-height: 1.6;
-  letter-spacing: -.015em;
-}
-.brands-flow .b { white-space: nowrap; }
-.brands-flow .b:nth-of-type(even) { color: var(--ink-soft); font-weight: 500; }
-.brands-flow .sep { color: var(--accent); font-size: .55em; vertical-align: middle; padding-inline: .7em; }
-.brands-note { margin-top: 26px; color: var(--ink-soft); font-size: .93rem; max-width: 54ch; }
-
-/* --- experience -------------------------------------------------------- */
-.xp-row {
-  display: grid;
-  grid-template-columns: 200px 1fr 1.2fr;
-  gap: 20px 44px;
-  padding-block: clamp(26px, 3.6vw, 40px);
-  border-top: 1px solid var(--line);
-}
-.xp-row:last-of-type { border-bottom: 1px solid var(--line); }
-.xp-when { font-size: .76rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-soft); padding-top: 7px; }
-.xp-when .now { color: var(--accent); }
-.xp-role h3 { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.15; letter-spacing: -.015em; }
-.xp-role .org { margin-top: 5px; font-size: .93rem; color: var(--ink-soft); }
-.xp-note { color: var(--ink-soft); font-size: .97rem; padding-top: 7px; max-width: 52ch; }
-@media (max-width: 860px) {
-  .xp-row { grid-template-columns: 1fr; gap: 10px; }
-  .xp-note { padding-top: 0; }
-}
-
-/* --- about -------------------------------------------------------------- */
-.about-grid {
-  display: grid; grid-template-columns: minmax(280px, 430px) 1fr;
-  gap: clamp(36px, 6vw, 88px);
-  align-items: start;
-}
-.about-photo { position: sticky; top: 104px; }
-.about-photo .plate-media img { aspect-ratio: 4 / 5; object-position: 50% 18%; }
-.about-copy h2 {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(1.9rem, 3.8vw, 3rem);
-  line-height: 1.08; letter-spacing: -.02em;
-  text-wrap: balance;
-}
-.about-copy h2 em { font-style: normal; color: var(--accent); }
-.about-copy p { margin-top: 20px; color: var(--ink-soft); max-width: 58ch; }
-.about-copy p strong { color: var(--ink); font-weight: 600; }
-.about-copy .tools-lbl { margin-top: 34px; }
-.about-copy .chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
-@media (max-width: 920px) {
-  .about-grid { grid-template-columns: 1fr; }
-  .about-photo { position: static; max-width: 420px; }
-}
-
-/* --- contact ------------------------------------------------------------- */
-.contact { text-align: left; }
-.contact h2 {
-  font-family: var(--display); font-weight: 700;
-  font-size: clamp(2.3rem, 5.8vw, 4.6rem);
-  line-height: 1.04; letter-spacing: -.025em;
-  max-width: 18ch;
-  text-wrap: balance;
-}
-.contact h2 em { font-style: normal; color: var(--accent); }
-.contact .cta-row { margin-top: clamp(30px, 4.4vw, 46px); display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-.btn-solid {
-  display: inline-flex; align-items: center; gap: 12px;
-  background: var(--accent); color: #fff;
-  font-size: .92rem; font-weight: 600;
-  padding: 16px 30px; border-radius: 999px;
-  transition: background .25s, transform .25s;
-}
-.btn-solid:hover { background: var(--accent-deep); transform: translateY(-2px); }
-.btn-ghost {
-  display: inline-flex; align-items: center; gap: 10px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  font-size: .92rem; font-weight: 500;
-  padding: 15px 26px; border-radius: 999px;
-  transition: border-color .25s, color .25s, transform .25s;
-}
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
-.contact .fineprint { margin-top: 26px; font-size: .88rem; color: var(--ink-soft); }
-
-/* --- footer ---------------------------------------------------------------- */
-.site-foot { border-top: 1px solid var(--line); padding-block: 30px 42px; }
-.site-foot .row {
-  display: flex; flex-wrap: wrap; gap: 12px 36px; align-items: center; justify-content: space-between;
-  font-size: .74rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink-soft);
-}
-.site-foot a:hover { color: var(--accent); }
-
-/* --- scroll reveals ---------------------------------------------------------- */
-.reveal { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.65,.25,1); }
-  .js .reveal.in { opacity: 1; transform: none; }
-}
-
-/* --- lightbox ------------------------------------------------------------------ */
-.lightbox {
-  position: fixed; inset: 0; z-index: 500;
-  display: none;
-  align-items: center; justify-content: center;
-  flex-direction: column; gap: 18px;
-  background: rgba(10, 12, 16, .92);
-  padding: 4vmin;
-}
-.lightbox.open { display: flex; }
-.lightbox img {
-  max-width: 90vw; max-height: 78vh;
-  width: auto; height: auto;
-  background: var(--bg);
-  padding: 8px;
-  border-radius: 10px;
-  box-shadow: 0 40px 90px -30px rgba(0,0,0,.6);
-}
-.lightbox .cap { color: #fff; font-size: .88rem; letter-spacing: .02em; opacity: .85; text-align: center; max-width: 70ch; }
-.lightbox .close {
-  position: absolute; top: 22px; right: 26px;
-  color: #fff; font-size: 1.5rem; line-height: 1;
-  padding: 10px;
-  opacity: .8; transition: opacity .2s, transform .2s;
-}
-.lightbox .close:hover { opacity: 1; transform: rotate(90deg); }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header class="site-head" id="top">
   <div class="wrap bar">
-    <a class="wordmark" href="#top">Rintha<span class="dot">.</span></a>
+    <div class="nav-left">
+      <a class="wordmark" href="#top">RINTHA P</a>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <span class="availability"><span class="status-dot"></span>Available</span>
+    </div>
     <nav class="site-nav" aria-label="Primary">
-      <a class="navlink" href="#work">Work</a>
-      <a class="navlink" href="#capabilities">Capabilities</a>
-      <a class="navlink" href="#experience">Experience</a>
-      <a class="navlink" href="#about">About</a>
-      <a class="btn-pill" href="#contact">Get in touch</a>
+      <a class="navlink" href="#work"><span class="nav-label">Work</span></a>
+      <a class="navlink" href="#capabilities"><span class="nav-label">Services</span></a>
+      <a class="navlink" href="#about"><span class="nav-label">About</span></a>
+      <a class="navlink connect" href="#contact"><span class="nav-label">Connect</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">☰</button>
     </nav>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+    <a href="#work">Work</a><a href="#capabilities">Services</a><a href="#about">About</a><a href="#contact">Connect</a>
+  </nav>
 </header>
 
 <main>
 
   <!-- ============================== HERO ============================== -->
   <section class="hero wrap">
-    <p class="eyebrow rise d1">Graphic Designer — Retail · E-commerce · CRM</p>
-
     <h1 class="hero-title">
-      <span class="line rise d2">Design that <em>sells</em>,</span>
-      <span class="line rise d3">scales <span class="pill"><img src="assets/works/01-summer-surprise-leaflet.jpg" alt=""></span> &amp;</span>
-      <span class="line rise d4"><em>ships</em> <span class="pill"><img src="assets/works/03-bright-bites-content-card.jpg" style="object-position: 50% 62%;" alt=""></span> daily.</span>
+      <span class="line rise d2">Design &amp; code.</span>
+      <span class="line rise d3">Made for the <em>real world.</em></span>
     </h1>
 
+    <div class="hero-roles rise d4"><span>Web Designer</span><span>Graphic Designer</span><span>Frontend Developer</span></div>
+
     <p class="hero-sub rise d5">
-      I'm <strong>Rintha</strong> — a graphic designer at <strong>Majid Al Futtaim</strong>, crafting
-      e-commerce campaigns, CRM journeys and print for Carrefour, reaching millions of
-      shoppers across the UAE. I used to build the web as a frontend developer —
-      now I design for it with an engineer's precision.
+      I design digital campaigns, websites and interfaces, and build the frontend behind them.
+      My work spans e-commerce, CRM, retail creative and product-focused web experiences.
     </p>
 
     <div class="hero-meta rise d6">
       <span class="avail"><span class="dot"></span>Open to select projects</span>
-      <span>Based in the UAE</span>
-      <span>Currently — Majid Al Futtaim · Carrefour</span>
+      <span>Based in Kerala, India</span>
+      <span>Graphic design · Web · Frontend</span>
     </div>
+
+    <a class="hero-resume rise d6" href="assets/RINTHA%20P_RESUME.pdf" download>Download My Resume <span aria-hidden="true">↗</span></a>
 
     <div class="hero-stats rise d6">
       <div class="stat">
-        <div class="num">02<sup>+</sup></div>
-        <div class="lbl">Years in retail creative</div>
+        <div class="num">03<sup>+</sup></div>
+        <div class="lbl">Years across design &amp; development</div>
       </div>
       <div class="stat">
         <div class="num">08<sup>+</sup></div>
-        <div class="lbl">Brands designed for</div>
+        <div class="lbl">Core skill areas</div>
       </div>
       <div class="stat">
-        <div class="num">12<sup>+</sup></div>
-        <div class="lbl">Asset formats shipped</div>
+        <div class="num">03<sup>+</sup></div>
+        <div class="lbl">Years shipping production work</div>
       </div>
     </div>
 
-    <span class="spine" aria-hidden="true">Selected works — 2024 → 2026 — UAE</span>
+    <span class="spine" aria-hidden="true">Selected works — Design + Code — India</span>
   </section>
 
   <!-- ============================== TICKER ============================== -->
@@ -588,28 +111,105 @@ a.plate-link { display: block; cursor: zoom-in; }
     <div class="wrap">
       <div class="section-head reveal">
         <span class="eyebrow">Selected Work</span>
-        <h2>From homepage<br>to <em>shelf edge</em>.</h2>
-        <p>A selection from inside Majid Al Futtaim's retail engine — campaign key visuals,
-           app takeovers, CRM cards and coupons shipped to millions of Carrefour customers
-           across the UAE.</p>
+          <h2>Visual systems<br>that meet the <em>real world</em>.</h2>
+          <p>Selected work across retail campaigns, CRM journeys, e-commerce, paid media,
+            responsive web design and frontend development.</p>
       </div>
 
       <div class="filters reveal" role="group" aria-label="Filter work by format">
         <button class="fbtn" aria-pressed="true"  data-filter="all">All</button>
-        <button class="fbtn" aria-pressed="false" data-filter="campaign">Campaigns</button>
-        <button class="fbtn" aria-pressed="false" data-filter="web">Web &amp; App</button>
-        <button class="fbtn" aria-pressed="false" data-filter="crm">CRM &amp; Email</button>
-        <button class="fbtn" aria-pressed="false" data-filter="print">Print &amp; Leaflets</button>
+        <button class="fbtn" aria-pressed="false" data-filter="campaign">Graphic Design</button>
+        <button class="fbtn" aria-pressed="false" data-filter="web">Web &amp; E-commerce</button>
+        <button class="fbtn" aria-pressed="false" data-filter="development">Development</button>
+        <button class="fbtn" aria-pressed="false" data-filter="crm">CRM</button>
+      </div>
+
+      <div class="project-index reveal">
+        <div class="project-index-head">
+          <h3>Designing the frame<br>and building inside it.</h3>
+          <p>Selected digital projects, presented with the distinction between visual direction, implementation and what is still in progress.</p>
+        </div>
+        <div class="project-list">
+          <article class="project" data-cat="web">
+            <div class="project-grid">
+              <div class="browser" aria-label="Choose Better Carrefour UAE preview">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-screen"><img src="assets/09-choose-better.jpg" alt="Choose Better visual direction for Carrefour UAE"></div>
+              </div>
+              <div class="project-copy">
+                <span class="eyebrow">E-commerce / Digital campaign · Live</span><h3>Choose Better CLP</h3>
+                <p>Visual design for the full Category Landing Page, including the core master direction, banners and visual assets. Agency adaptations followed the visual system.</p>
+                <dl class="project-meta"><div><dt>Role</dt><dd>Graphic Designer / Creative Direction</dd></div><div><dt>Company</dt><dd>Majid Al Futtaim · Carrefour UAE</dd></div><div><dt>Contribution</dt><dd>Creative direction · Visual design · Banner production</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+                <div class="project-actions"><a href="https://www.carrefouruae.com/mafuae/en/n/c/clp_choose-better" target="_blank" rel="noopener">Live on Carrefour UAE ↗</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-cat="web">
+            <div class="project-grid">
+              <div class="browser" aria-label="Carrefour Perfume Store preview">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-screen"><img src="assets/07-own-brand-range.jpg" alt="Carrefour UAE e-commerce campaign visual"></div>
+              </div>
+              <div class="project-copy">
+                <span class="eyebrow">E-commerce / Digital campaign · Live</span><h3>Perfume Store CLP</h3>
+                <p>Visual design and banner direction for a Carrefour UAE Category Landing Page, from the core visual direction through agency adaptations and required variations.</p>
+                <dl class="project-meta"><div><dt>Role</dt><dd>Graphic Designer / Creative Direction</dd></div><div><dt>Company</dt><dd>Majid Al Futtaim · Carrefour UAE</dd></div><div><dt>Contribution</dt><dd>Creative direction · Visual design · Banner production</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+                <div class="project-actions"><a href="https://www.carrefouruae.com/mafuae/en/n/c/clp_perfume-store" target="_blank" rel="noopener">Live on Carrefour UAE ↗</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-cat="web">
+            <div class="project-grid">
+              <div class="browser" aria-label="Loobow website preview">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-screen"><iframe src="https://loobow.com/" title="Loobow website preview" loading="lazy"></iframe></div>
+              </div>
+              <div class="project-copy">
+                <span class="eyebrow">Agency website · Live</span><h3>Loobow</h3>
+                <p>Website design and frontend development for a creative, strategy and growth agency. Focused on responsive layout and UI implementation.</p>
+                <dl class="project-meta"><div><dt>Role</dt><dd>Website design · Frontend</dd></div><div><dt>Status</dt><dd>Live</dd></div></dl>
+                <div class="project-actions"><a href="https://loobow.com/" target="_blank" rel="noopener">Visit loobow.com ↗</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-cat="development">
+            <div class="project-grid">
+              <div class="browser" aria-label="Emcareer website preview">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-screen"><iframe src="https://emcareer.ai/" title="Emcareer website preview" loading="lazy"></iframe></div>
+              </div>
+              <div class="project-copy">
+                <span class="eyebrow">Recruitment platform · Live</span><h3>Emcareer</h3>
+                <p>Frontend development and UI implementation for job listings, applications, candidate workflows, resume tools and recruiter dashboards, working with backend developers and AI engineers.</p>
+                <dl class="project-meta"><div><dt>Role</dt><dd>Frontend Developer</dd></div><div><dt>Stack</dt><dd>React · Redux · Next.js · MUI</dd></div></dl>
+                <div class="project-actions"><a href="https://emcareer.ai/" target="_blank" rel="noopener">View Live Website ↗</a></div>
+              </div>
+            </div>
+          </article>
+          <article class="project" data-cat="development web">
+            <div class="project-grid">
+              <div class="browser" aria-label="Shopify Fashion E-commerce project preview">
+                <div class="browser-bar"><i></i><i></i><i></i></div>
+                <div class="browser-screen"><div class="browser-empty"><div><strong>Shopify Fashion</strong><span>Project preview coming together</span></div></div></div>
+              </div>
+              <div class="project-copy">
+                <span class="eyebrow">E-commerce design + development · In development</span><h3>Shopify Fashion E-commerce</h3>
+                <p>A Shopify project for clothing, dresses and fragrances, with monogram personalization, bottle engraving, product customization and a loyalty program.</p>
+                <dl class="project-meta"><div><dt>Role</dt><dd>Design + development</dd></div><div><dt>Status</dt><dd>In Development</dd></div></dl>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
 
       <div style="height: 34px"></div>
 
       <!-- Feature plate -->
-      <figure class="plate feature-plate reveal" data-cat="print">
-        <a class="plate-link" href="assets/works/01-summer-surprise-leaflet.jpg"
+      <figure class="plate feature-plate reveal" data-cat="campaign">
+        <a class="plate-link" href="assets/01-summer-surprise-leaflet.jpg"
            data-cap="01 — Summer, Packed with Fun · Seasonal leaflet campaign · Carrefour UAE">
           <div class="plate-media">
-            <img src="assets/works/01-summer-surprise-leaflet.jpg" width="2464" height="560"
+            <img src="assets/01-summer-surprise-leaflet.jpg" width="2464" height="560"
                  alt="Summer Packed with Fun — Carrefour seasonal leaflet campaign banner with family on a beach boardwalk">
           </div>
         </a>
@@ -625,10 +225,10 @@ a.plate-link { display: block; cursor: zoom-in; }
       <div class="masonry">
 
         <figure class="plate reveal" data-cat="web">
-          <a class="plate-link" href="assets/works/02-regional-products-banner.jpg"
+           <a class="plate-link" href="assets/Takeover banner.png"
              data-cap="02 — Closer to You · Regional products in-app takeover · Carrefour UAE">
             <div class="plate-media">
-              <img src="assets/works/02-regional-products-banner.jpg" width="720" height="1176" loading="lazy"
+              <img src="assets/Takeover banner.png" width="720" height="1176" loading="lazy"
                    alt="Closer to You — regional products in-app banner with floating UAE grocery products">
             </div>
           </a>
@@ -642,10 +242,10 @@ a.plate-link { display: block; cursor: zoom-in; }
         </figure>
 
         <figure class="plate reveal" data-cat="campaign">
-          <a class="plate-link" href="assets/works/06-bulk-buys-campaign.jpg"
+          <a class="plate-link" href="assets/06-bulk-buys-campaign.jpg"
              data-cap="03 — Bulk Buys · Category campaign key visual · Carrefour UAE">
             <div class="plate-media">
-              <img src="assets/works/06-bulk-buys-campaign.jpg" width="1272" height="892" loading="lazy"
+              <img src="assets/06-bulk-buys-campaign.jpg" width="1272" height="892" loading="lazy"
                    alt="Bulk Buys campaign key visual — flat lay of grains and pulses in jars around a Carrefour delivery box">
             </div>
           </a>
@@ -659,10 +259,10 @@ a.plate-link { display: block; cursor: zoom-in; }
         </figure>
 
         <figure class="plate reveal" data-cat="crm">
-          <a class="plate-link" href="assets/works/03-bright-bites-content-card.jpg"
+          <a class="plate-link" href="assets/03-bright-bites-content-card.jpg"
              data-cap="04 — The Lunchbox Revolution · Braze content card, Bright Bites">
             <div class="plate-media">
-              <img src="assets/works/03-bright-bites-content-card.jpg" width="720" height="1176" loading="lazy"
+              <img src="assets/03-bright-bites-content-card.jpg" width="720" height="1176" loading="lazy"
                    alt="Bright Bites lunchbox revolution — playful Braze content card with green letter-B mascot">
             </div>
           </a>
@@ -676,27 +276,27 @@ a.plate-link { display: block; cursor: zoom-in; }
         </figure>
 
         <figure class="plate reveal" data-cat="crm">
-          <a class="plate-link" href="assets/works/05-daily-offer-coupon.png"
-             data-cap="05 — Daily Offer Coupons · Mastercard partner offer · Carrefour UAE">
+           <a class="plate-link" href="assets/Beauty days.png"
+             data-cap="05 — Beauty Days · CRM campaign creative · Carrefour UAE">
             <div class="plate-media">
-              <img src="assets/works/05-daily-offer-coupon.png" width="848" height="1088" loading="lazy"
+              <img src="assets/Beauty days.png" width="848" height="1088" loading="lazy"
                    alt="Daily offer coupon design — save up to 60 AED with Mastercard, two tear-off promo codes">
             </div>
           </a>
           <figcaption class="plate-cap">
             <span class="idx">05</span>
-            <span class="t">Daily Offer Coupons
-              <span class="m">Mastercard partner offer — Carrefour UAE</span>
+            <span class="t">Beauty Days
+              <span class="m">CRM campaign creative — Carrefour UAE</span>
             </span>
             <span class="go" aria-hidden="true">↗</span>
           </figcaption>
         </figure>
 
         <figure class="plate reveal" data-cat="campaign">
-          <a class="plate-link" href="assets/works/09-choose-better.jpg"
+          <a class="plate-link" href="assets/09-choose-better.jpg"
              data-cap="06 — Choose Better · Health-first campaign system · Carrefour UAE">
             <div class="plate-media">
-              <img src="assets/works/09-choose-better.jpg" width="1272" height="892" loading="lazy"
+              <img src="assets/09-choose-better.jpg" width="1272" height="892" loading="lazy"
                    alt="Choose Better For You — green sticker-peel campaign visual surrounded by fresh produce">
             </div>
           </a>
@@ -709,44 +309,41 @@ a.plate-link { display: block; cursor: zoom-in; }
           </figcaption>
         </figure>
 
-        <!-- RESERVED PLATE · replace with your packaging work:
-             duplicate any <figure class="plate"> above, drop your image in
-             assets/works/ and update src, width/height and the caption. -->
-        <figure class="plate ph reveal" data-cat="print">
-          <div class="plate-media ph-media" style="aspect-ratio: 4 / 5;">
-            <span class="ph-mark">+</span>
-            <span class="ph-chip">In curation</span>
-          </div>
+        <figure class="plate reveal" data-cat="campaign">
+          <a class="plate-link" href="assets/Baby days email.png" data-cap="07 — Baby Days · CRM campaign creative for Carrefour UAE">
+            <div class="plate-media"><img src="assets/Baby days email.png" loading="lazy" alt="Baby Days CRM campaign email creative"></div>
+          </a>
           <figcaption class="plate-cap">
             <span class="idx">07</span>
-            <span class="t">Packaging Design
-              <span class="m">Own-brand pack systems — plate reserved</span>
+            <span class="t">Baby Days
+              <span class="m">CRM campaign creative — Carrefour UAE</span>
             </span>
+            <span class="go" aria-hidden="true">↗</span>
           </figcaption>
         </figure>
 
         <figure class="plate reveal" data-cat="web">
-          <a class="plate-link" href="assets/works/04-ecommerce-product.jpg"
-             data-cap="08 — Catalogue Imagery · E-commerce product retouch & cutouts">
+           <a class="plate-link" href="assets/BestPrices.avif"
+             data-cap="08 — Best Prices · E-commerce campaign creative · Carrefour UAE">
             <div class="plate-media">
-              <img src="assets/works/04-ecommerce-product.jpg" width="1700" height="1700" loading="lazy"
+              <img src="assets/BestPrices.avif" width="1700" height="1700" loading="lazy"
                    alt="E-commerce catalogue product imagery — confectionery pack shot on clean white background">
             </div>
           </a>
           <figcaption class="plate-cap">
             <span class="idx">08</span>
-            <span class="t">Catalogue Imagery
-              <span class="m">E-commerce product retouch &amp; cutouts</span>
+            <span class="t">Best Prices
+              <span class="m">E-commerce campaign creative — Carrefour UAE</span>
             </span>
             <span class="go" aria-hidden="true">↗</span>
           </figcaption>
         </figure>
 
         <figure class="plate reveal" data-cat="campaign">
-          <a class="plate-link" href="assets/works/07-own-brand-range.jpg"
+          <a class="plate-link" href="assets/07-own-brand-range.jpg"
              data-cap="09 — Carrefour Products · Own-brand range key visual">
             <div class="plate-media">
-              <img src="assets/works/07-own-brand-range.jpg" width="1272" height="892" loading="lazy"
+              <img src="assets/07-own-brand-range.jpg" width="1272" height="892" loading="lazy"
                    alt="Carrefour Products own-brand key visual — household range flat lay around the Carrefour Products lockup">
             </div>
           </a>
@@ -759,25 +356,24 @@ a.plate-link { display: block; cursor: zoom-in; }
           </figcaption>
         </figure>
 
-        <!-- RESERVED PLATE · replace with a CRM email / journey shot -->
-        <figure class="plate ph reveal" data-cat="crm">
-          <div class="plate-media ph-media" style="aspect-ratio: 3 / 4;">
-            <span class="ph-mark">+</span>
-            <span class="ph-chip">In curation</span>
-          </div>
+        <figure class="plate reveal" data-cat="crm">
+          <a class="plate-link" href="assets/User journey.png" data-cap="10 — User Journeys · CRM lifecycle and personalization work">
+            <div class="plate-media"><img src="assets/User journey.png" loading="lazy" alt="CRM user journey design and personalization flow"></div>
+          </a>
           <figcaption class="plate-cap">
             <span class="idx">10</span>
-            <span class="t">CRM Email Journeys
-              <span class="m">Braze lifecycle flows — plate reserved</span>
+            <span class="t">User Journeys
+              <span class="m">CRM lifecycle flows and personalization</span>
             </span>
+            <span class="go" aria-hidden="true">↗</span>
           </figcaption>
         </figure>
 
         <figure class="plate reveal" data-cat="campaign">
-          <a class="plate-link" href="assets/works/08-carrefour-bio.jpg"
+          <a class="plate-link" href="assets/08-carrefour-bio.jpg"
              data-cap="11 — Carrefour BIO · Organic range campaign">
             <div class="plate-media">
-              <img src="assets/works/08-carrefour-bio.jpg" width="1272" height="892" loading="lazy"
+              <img src="assets/08-carrefour-bio.jpg" width="1272" height="892" loading="lazy"
                    alt="Carrefour BIO organic range campaign — green lockup with basil, soup bowl and organic packaging">
             </div>
           </a>
@@ -790,138 +386,79 @@ a.plate-link { display: block; cursor: zoom-in; }
           </figcaption>
         </figure>
 
-        <!-- RESERVED PLATE · replace with social / paid creative -->
-        <figure class="plate ph reveal" data-cat="campaign">
-          <div class="plate-media ph-media" style="aspect-ratio: 1 / 1;">
-            <span class="ph-mark">+</span>
-            <span class="ph-chip">In curation</span>
-          </div>
+        <figure class="plate reveal" data-cat="campaign">
+          <a class="plate-link" href="assets/NEWC4 Paid Media UAC Statics.png" data-cap="12 — Paid Media · Performance-ready static adaptations">
+            <div class="plate-media"><img src="assets/NEWC4 Paid Media UAC Statics.png" loading="lazy" alt="Carrefour paid media static creative adaptations"></div>
+          </a>
           <figcaption class="plate-cap">
             <span class="idx">12</span>
-            <span class="t">Social &amp; Paid Creative
-              <span class="m">Performance-ready adaptations — plate reserved</span>
+            <span class="t">Paid Media Creatives
+              <span class="m">Performance-ready static adaptations</span>
             </span>
+            <span class="go" aria-hidden="true">↗</span>
           </figcaption>
         </figure>
 
       </div>
-    </div>
-  </section>
-
-  <!-- ============================== CAPABILITIES ============================== -->
-  <section class="section" id="capabilities">
-    <div class="wrap">
+      <div class="capabilities-in-work" id="capabilities">
       <div class="section-head reveal">
         <span class="eyebrow">Capabilities</span>
-        <h2>Every format<br>retail <em>runs on</em>.</h2>
-        <p>Volume is the constraint, consistency is the craft. These are the formats
-           I ship week in, week out — each one on brand, on spec and on time.</p>
+          <h2>Design, code<br>and <em>everything between</em>.</h2>
+          <p>A practical mix of visual craft and technical fluency, from the first
+            wireframe or key visual to the final responsive build.</p>
       </div>
 
       <div class="caps reveal">
         <div class="cap">
-          <h3>E-commerce &amp; <em>retail media</em></h3>
-          <p class="note">Daily trading pressure, zero visual compromise.</p>
+          <h3>Graphic &amp; <em>visual design</em></h3>
+          <p class="note">Campaign systems, brand assets and retail creative that stay clear across every format.</p>
           <div class="chips">
-            <span class="chip">Web banners</span>
-            <span class="chip">Homepage takeovers</span>
-            <span class="chip">In-app banners &amp; sliders</span>
-            <span class="chip">Push banners</span>
-            <span class="chip">Screen adaptations</span>
-            <span class="chip">Product imagery</span>
+            <span class="chip">Campaign direction</span><span class="chip">Digital design</span>
+            <span class="chip">Social creative</span><span class="chip">E-commerce assets</span>
+            <span class="chip">Print &amp; in-store</span>
           </div>
         </div>
         <div class="cap">
-          <h3>CRM &amp; <em>lifecycle</em></h3>
-          <p class="note">Creative that knows where the customer is in the journey.</p>
+          <h3>Web <em>design</em></h3>
+          <p class="note">Page structures and interfaces designed to be understood quickly and built responsively.</p>
           <div class="chips">
-            <span class="chip">Braze content cards</span>
-            <span class="chip">CRM emails</span>
-            <span class="chip">Email banners</span>
-            <span class="chip">Coupons &amp; offers</span>
-            <span class="chip">Push notifications</span>
+            <span class="chip">UI design</span><span class="chip">Responsive layouts</span>
+            <span class="chip">Landing pages</span><span class="chip">E-commerce websites</span>
+            <span class="chip">Figma</span>
           </div>
         </div>
         <div class="cap">
-          <h3>Social &amp; <em>performance</em></h3>
-          <p class="note">Thumb-stopping, spec-perfect, and always on brand.</p>
+          <h3>Frontend <em>development</em></h3>
+          <p class="note">Production-ready interfaces built with attention to components, breakpoints and handoff.</p>
           <div class="chips">
-            <span class="chip">Social media assets</span>
-            <span class="chip">Performance marketing creative</span>
-            <span class="chip">Paid adaptations</span>
+            <span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span>
+            <span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">UI implementation</span>
           </div>
         </div>
         <div class="cap">
-          <h3>Print &amp; <em>brand</em></h3>
-          <p class="note">From leaflet to shelf — made to be held.</p>
+          <h3>E-commerce <em>creative</em></h3>
+          <p class="note">Visual direction for web and app campaigns, category pages, promotions and retail journeys.</p>
           <div class="chips">
-            <span class="chip">Leaflets &amp; flyers</span>
-            <span class="chip">A4 templates &amp; print assets</span>
-            <span class="chip">Print banners</span>
-            <span class="chip">Tax invoices</span>
-            <span class="chip">Packaging design</span>
+            <span class="chip">Website banners</span><span class="chip">CLP direction</span>
+            <span class="chip">App takeovers</span><span class="chip">Shopify</span><span class="chip">Product customization</span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================== BRANDS ============================== -->
-  <section class="section" id="brands">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Brands</span>
-      </div>
-      <p class="brands-flow reveal">
-        <span class="b">Apple</span> <span class="sep">●</span>
-        <span class="b">Huawei</span> <span class="sep">●</span>
-        <span class="b">Xiaomi</span> <span class="sep">●</span>
-        <span class="b">Mars</span> <span class="sep">●</span>
-        <span class="b">BaByliss</span> <span class="sep">●</span>
-        <span class="b">Earth Goods</span> <span class="sep">●</span>
-        <span class="b">Bright Bites</span> <span class="sep">●</span>
-        <span class="b">Carrefour</span> <span class="sep">●</span>
-        <span class="b">Carrefour BIO</span>
-      </p>
-      <p class="brands-note reveal">
-        Campaign and retail-media work created at Majid Al Futtaim for Carrefour,
-        its own-brand family and partner brands.
-      </p>
-    </div>
-  </section>
-
-  <!-- ============================== EXPERIENCE ============================== -->
-  <section class="section" id="experience">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Experience</span>
-        <h2>Two crafts,<br>one <em>eye</em>.</h2>
-      </div>
-
-      <div class="xp-row reveal">
-        <div class="xp-when">2024 — <span class="now">Present</span></div>
-        <div class="xp-role">
-          <h3>Graphic Designer</h3>
-          <p class="org">Majid Al Futtaim · Carrefour — UAE</p>
+        <div class="cap">
+          <h3>CRM &amp; <em>email design</em></h3>
+          <p class="note">Customer communications designed for the right moment, channel and journey.</p>
+          <div class="chips">
+            <span class="chip">Braze</span><span class="chip">HTML emails</span><span class="chip">Personalization</span>
+            <span class="chip">Push</span><span class="chip">WhatsApp &amp; SMS</span><span class="chip">In-app</span>
+          </div>
         </div>
-        <p class="xp-note">
-          End-to-end retail creative across e-commerce, CRM, social and print for
-          Carrefour UAE — from daily trading banners and Braze journeys to seasonal
-          campaign systems seen by millions of shoppers.
-        </p>
-      </div>
-
-      <div class="xp-row reveal">
-        <div class="xp-when">2023 — 2024</div>
-        <div class="xp-role">
-          <h3>Frontend Developer</h3>
-          <p class="org">Pfactorial Technologies</p>
+        <div class="cap">
+          <h3>AI-assisted <em>workflow</em></h3>
+          <p class="note">Used as a practical aid for exploration, adaptation, prototyping, coding and debugging.</p>
+          <div class="chips">
+            <span class="chip">Claude</span><span class="chip">ChatGPT</span><span class="chip">Design exploration</span>
+            <span class="chip">Content adaptation</span><span class="chip">Rapid prototyping</span>
+          </div>
         </div>
-        <p class="xp-note">
-          Built and shipped production web interfaces — the year that taught me
-          exactly how design survives implementation, and why pixel-perfect files
-          matter to the people who code them.
-        </p>
       </div>
     </div>
   </section>
@@ -937,7 +474,7 @@ a.plate-link { display: block; cursor: zoom-in; }
         <figcaption class="plate-cap">
           <span class="idx">●</span>
           <span class="t">Rintha
-            <span class="m">Graphic Designer — Majid Al Futtaim</span>
+            <span class="m">Web Designer<br>Graphic Designer<br>Frontend Developer</span>
           </span>
         </figcaption>
       </figure>
@@ -945,23 +482,22 @@ a.plate-link { display: block; cursor: zoom-in; }
       <div class="about-copy reveal">
         <span class="eyebrow">About</span>
         <div style="height: 18px"></div>
-        <h2>From shipping code<br>to shipping <em>campaigns</em>.</h2>
+        <h2>Design thinking<br>with a <em>developer's toolkit</em>.</h2>
         <p>
-          I'm a graphic designer at <strong>Majid Al Futtaim</strong> — the group behind
-          Carrefour in the Middle East. My day spans the full retail creative stack:
-          campaign key visuals, homepage and app takeovers, Braze CRM journeys,
-          performance creatives, coupons, leaflets and print.
+          I'm <strong>Rintha P</strong>, a graphic and digital professional with 3+ years
+          across visual design, web design, e-commerce, CRM and frontend development.
+          I enjoy working where a strong visual idea needs to become a useful, working product.
         </p>
         <p>
-          Before design, I spent a year building production interfaces as a
-          <strong>frontend developer</strong> at Pfactorial Technologies. That past life shows
-          up in the work — files arrive production-ready, adaptations respect real
-          layouts and breakpoints, and handoff to engineering is frictionless.
+          At <strong>Carrefour UAE — Majid Al Futtaim</strong>, I create campaign assets
+          across website, app, CRM, SHARE Loyalty, Precision Media, e-commerce and in-store
+          channels. I also design responsive HTML emails and Braze journeys with personalization.
         </p>
         <p>
-          I care about typography, systems and the small details that make
-          high-volume retail work feel considered — because a banner seen by a
-          million people deserves the same care as a gallery wall.
+          My frontend background means I understand components, APIs, breakpoints and
+          deployment. I use that perspective to make design handoffs clearer and to move
+          quickly from prototype to polished interface, with AI tools supporting exploration,
+          adaptation, coding and debugging.
         </p>
         <p class="eyebrow tools-lbl">Tools I work in</p>
         <div class="chips">
@@ -971,7 +507,37 @@ a.plate-link { display: block; cursor: zoom-in; }
           <span class="chip">Figma</span>
           <span class="chip">Braze</span>
           <span class="chip">HTML &amp; CSS</span>
+          <span class="chip">React.js</span>
+          <span class="chip">Next.js</span>
+          <span class="chip">Shopify</span>
+          <span class="chip">WordPress</span>
+          <span class="chip">Claude · ChatGPT</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== EXPERIENCE ============================== -->
+  <section class="section" id="experience">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Experience</span>
+        <h2>Two crafts,<br>one <em>eye</em>.</h2>
+      </div>
+
+      <div class="xp-list">
+        <article class="xp-row reveal open">
+          <button class="xp-trigger" type="button" aria-expanded="true"><span class="xp-when">Oct 2024 — Jul 2026</span><span class="xp-role"><h3>Associate Graphic Designer</h3><span class="org">Majid Al Futtaim · Carrefour UAE · Dubai, UAE (Remote)</span></span></button>
+          <div class="xp-detail"><div class="xp-detail-inner"><p>Created and delivered website, app, CRM, SHARE Loyalty, Precision Media, Bright Bites, e-commerce and in-store campaign assets on tight launch schedules.</p><div class="chips"><span class="chip">Website &amp; e-commerce</span><span class="chip">Braze</span><span class="chip">SHARE Loyalty</span><span class="chip">Precision Media</span><span class="chip">Bright Bites</span><span class="chip">Asana</span></div></div></div>
+        </article>
+        <article class="xp-row reveal">
+          <button class="xp-trigger" type="button" aria-expanded="false"><span class="xp-when">May 2023 — Oct 2024</span><span class="xp-role"><h3>Frontend Developer</h3><span class="org">Pfactorial Technologies PVT Ltd · Calicut, Kerala, India</span></span></button>
+          <div class="xp-detail"><div class="xp-detail-inner"><p>Built responsive React.js interfaces for Emcareer, a recruitment platform, while contributing to UI projects and PHP CodeIgniter work with backend developers and AI engineers.</p><div class="chips"><span class="chip">React.js</span><span class="chip">Redux</span><span class="chip">Next.js</span><span class="chip">Material UI</span><span class="chip">REST APIs</span><span class="chip">Git/GitHub</span><span class="chip">Docker</span><span class="chip">Emcareer</span></div></div></div>
+        </article>
+        <article class="xp-row reveal">
+          <button class="xp-trigger" type="button" aria-expanded="false"><span class="xp-when">Jun 2022 — May 2023</span><span class="xp-role"><h3>Frontend Developer Intern</h3><span class="org">Sharpener Tech · Bengaluru, India (Remote)</span></span></button>
+          <div class="xp-detail"><div class="xp-detail-inner"><p>Completed practical React.js training and built responsive food ordering and movie booking applications, deploying projects with Firebase.</p><div class="chips"><span class="chip">React.js</span><span class="chip">Firebase</span><span class="chip">Git</span><span class="chip">Frontend development</span></div></div></div>
+        </article>
       </div>
     </div>
   </section>
@@ -981,15 +547,13 @@ a.plate-link { display: block; cursor: zoom-in; }
     <div class="wrap">
       <span class="eyebrow reveal">Say hello</span>
       <div style="height: 22px"></div>
-      <h2 class="reveal">Let's make something worth <em>stopping</em> for.</h2>
+      <h2 class="reveal">Have a visual problem worth <em>solving</em>?</h2>
       <div class="cta-row reveal">
-        <a class="btn-solid" href="mailto:rintharithu@gmail.com">rintharithu@gmail.com <span aria-hidden="true">↗</span></a>
-        <!-- TODO: replace # with your LinkedIn profile URL -->
-        <a class="btn-ghost" href="#" title="Add your LinkedIn URL">LinkedIn <span aria-hidden="true">↗</span></a>
-        <!-- TODO: replace # with your Behance profile URL -->
-        <a class="btn-ghost" href="#" title="Add your Behance URL">Behance <span aria-hidden="true">↗</span></a>
+        <a class="btn-solid" href="https://wa.me/917902878385" target="_blank" rel="noopener"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.25a9.7 9.7 0 0 0-8.38 14.58L2.3 21.7l4.99-1.3A9.75 9.75 0 1 0 12 2.25Zm0 17.73a8 8 0 0 1-4.08-1.12l-.29-.17-2.96.77.79-2.89-.19-.3A8 8 0 1 1 12 19.98Zm4.37-5.94c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-1.39-.69-2.3-1.23-3.22-2.79-.24-.41.24-.38.68-1.26.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.47-.4-.41-.54-.42h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.1 3.62 1.52.66 2.12.72 2.88.61.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>Connect on WhatsApp</a>
+        <a class="btn-ghost" href="mailto:rinthap07@gmail.com">rinthap07@gmail.com <span aria-hidden="true">↗</span></a>
+        <a class="btn-ghost" href="https://www.linkedin.com/in/rinthap/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="fineprint reveal">Based in the UAE — happy to work across time zones.</p>
+      <p class="fineprint reveal">Based in Kerala, India — open to thoughtful collaborations.</p>
     </div>
   </section>
 
@@ -997,8 +561,8 @@ a.plate-link { display: block; cursor: zoom-in; }
 
 <footer class="site-foot">
   <div class="wrap row">
-    <span>© 2026 Rintha</span>
-    <span>Designed &amp; built by Rintha</span>
+    <span><strong>RINTHA P</strong><br>Graphic &amp; Visual Designer / Web Designer / Frontend Developer</span>
+    <span class="footer-links"><a href="https://www.linkedin.com/in/rinthap/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:rinthap07@gmail.com">Email</a><a href="https://wa.me/917902878385" target="_blank" rel="noopener">WhatsApp</a><a href="assets/RINTHA%20P_RESUME.pdf" download>Resume</a></span>
     <a href="#top">Back to top ↑</a>
   </div>
 </footer>
@@ -1021,6 +585,30 @@ a.plate-link { display: block; cursor: zoom-in; }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  /* mobile navigation */
+  var menuToggle = document.querySelector('.menu-toggle');
+  var mobileNav = document.getElementById('mobile-nav');
+  menuToggle.addEventListener('click', function () {
+    var open = mobileNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  [].slice.call(mobileNav.querySelectorAll('a')).forEach(function (link) {
+    link.addEventListener('click', function () { mobileNav.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); });
+  });
+
+  /* navbar active state */
+  var navLinks = [].slice.call(document.querySelectorAll('.site-nav .navlink'));
+  function updateNavState() {
+    var current = window.location.hash || '#work';
+    navLinks.forEach(function (link) {
+      link.classList.toggle('active', link.getAttribute('href') === current);
+    });
+  }
+  navLinks.forEach(function (link) { link.addEventListener('click', updateNavState); });
+  window.addEventListener('hashchange', updateNavState);
+  updateNavState();
+
   /* scroll reveals */
   var revealEls = [].slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window) {
@@ -1037,6 +625,7 @@ a.plate-link { display: block; cursor: zoom-in; }
   /* work filters */
   var fbtns = [].slice.call(document.querySelectorAll('.fbtn'));
   var plates = [].slice.call(document.querySelectorAll('.plate[data-cat]'));
+  var projects = [].slice.call(document.querySelectorAll('.project[data-cat]'));
   fbtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var f = btn.getAttribute('data-filter');
@@ -1045,6 +634,20 @@ a.plate-link { display: block; cursor: zoom-in; }
         var show = f === 'all' || p.getAttribute('data-cat') === f;
         if (show) { p.removeAttribute('data-hidden'); } else { p.setAttribute('data-hidden', ''); }
       });
+      projects.forEach(function (p) {
+        var categories = p.getAttribute('data-cat').split(' ');
+        var show = f === 'all' || categories.indexOf(f) !== -1;
+        if (show) { p.removeAttribute('data-hidden'); } else { p.setAttribute('data-hidden', ''); }
+      });
+    });
+  });
+
+  /* experience accordion */
+  [].slice.call(document.querySelectorAll('.xp-row')).forEach(function (row) {
+    var trigger = row.querySelector('.xp-trigger');
+    trigger.addEventListener('click', function () {
+      var open = row.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(open));
     });
   });
 

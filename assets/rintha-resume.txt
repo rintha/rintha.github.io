@@ -1,0 +1,37 @@
+RINTHA P
+GRAPHIC & VISUAL DESIGNER | WEB DESIGNER | FRONTEND DEVELOPER
+
++91 7902878385 | rinthap07@gmail.com | Kerala, India
+LinkedIn: https://www.linkedin.com/in/rinthap/
+
+PROFESSIONAL SUMMARY
+Graphic and digital professional with 3+ years of experience across graphic design, frontend development, web design, e-commerce and CRM. Experience includes creating website and app campaigns, e-commerce creatives, responsive HTML emails, Shopify websites and React.js applications. Skilled in Adobe Creative Suite, Figma, HTML, CSS, JavaScript, React.js, Shopify, WordPress and Braze. Experienced with Claude, ChatGPT and other AI tools for design exploration, content adaptation, coding, debugging and faster development. Comfortable working across design, marketing and development teams and managing multiple deliverables under tight deadlines.
+
+KEY SKILLS
+Graphic & Visual Design: Graphic Design | Digital Design | Brand Design | Campaign Design | Social Media Design | E-commerce Creative | Email Design | Print & In-store Design
+Web & UI Design: Web Design | UI Design | Responsive Design | Landing Page Design | E-commerce Website Design | Figma | Design-to-Development
+Frontend Development: HTML5 | CSS3 | JavaScript | React.js | Next.js | Redux | Bootstrap | Material UI | REST APIs | Firebase
+E-commerce & CMS: Shopify | WordPress | E-commerce Development | Website Customization
+CRM & Digital Marketing: Braze | HTML Email Development | CRM Campaigns | User Journey Design | Dynamic Personalization | Push | WhatsApp | SMS | In-App
+AI & Development Tools: Claude | ChatGPT | Generative AI | AI-Assisted Design | AI-Assisted Development | Prompt Engineering | Rapid Prototyping
+Development & Deployment: Git | GitHub | Docker | PHP CodeIgniter | Version Control | Asana
+Design Tools: Adobe Photoshop | Adobe Illustrator | Adobe InDesign | Figma | Canva | Framer | Lovable
+
+WORK EXPERIENCE
+Associate Graphic Designer | Carrefour UAE - Majid Al Futtaim | Dubai, UAE (Remote)
+Oct 2024 - Jul 2026
+Created and delivered digital campaign assets for Carrefour UAE across the website, mobile app, CRM, SHARE Loyalty, Precision Media, Bright Bites, e-commerce and in-store channels. Managed multiple campaign requests from design through delivery within short turnaround times and scheduled launch deadlines.
+
+Frontend Developer | Pfactorial Technologies PVT Ltd | Calicut, Kerala, India (On-site)
+May 2023 - Oct 2024
+Worked across frontend development, UI design and client projects, building responsive web applications using React.js and collaborating with backend developers and AI engineers. Contributed to Emcareer, a recruitment platform, while also working with PHP CodeIgniter and internal UI projects.
+
+Frontend Developer Intern | Sharpener Tech | Bengaluru, India (Remote)
+Jun 2022 - May 2023
+Completed hands-on frontend development training in React.js, web development fundamentals, Data Structures & Algorithms, Git and collaborative development. Built a React.js food ordering application and movie booking application and deployed projects using Firebase.
+
+EDUCATION
+Bachelor of Technology | Computer Science | APJ Abdul Kalam Technological University | 2018 - 2022
+
+LANGUAGES
+English (Fluent) | Malayalam (Native) | Hindi (Basic)
