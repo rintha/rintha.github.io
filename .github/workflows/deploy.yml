@@ -1,0 +1,61 @@
+name: Deploy portfolio
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rintha-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to rintha.in
+    if: github.actor == 'MuhammadAliS'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment:
+      name: production
+      url: https://rintha.in
+
+    steps:
+      - name: Configure restricted SSH access
+        shell: bash
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${DEPLOY_SSH_KEY}" ]]; then
+            echo "The DEPLOY_SSH_KEY repository secret is not configured." >&2
+            exit 1
+          fi
+
+          install -d -m 0700 "${HOME}/.ssh"
+          printf '%s\n' "${DEPLOY_SSH_KEY}" > "${HOME}/.ssh/rintha_deploy"
+          chmod 0600 "${HOME}/.ssh/rintha_deploy"
+          printf '%s\n' \
+            '164.68.122.192 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIA39Iy6auE7aAEzD7bg4jgOu1PjnGLb622Ws7o7wc+24' \
+            > "${HOME}/.ssh/known_hosts"
+          chmod 0600 "${HOME}/.ssh/known_hosts"
+
+      - name: Deploy exact pushed commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh \
+            -i "${HOME}/.ssh/rintha_deploy" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            muhammad@164.68.122.192 \
+            "deploy ${GITHUB_SHA}"
+
+      - name: Remove deployment key
+        if: always()
+        shell: bash
+        run: rm -f "${HOME}/.ssh/rintha_deploy"
