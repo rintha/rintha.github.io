@@ -1,0 +1,18 @@
+# --- Client material awaiting publishing permission ---------------------------
+# Baby & Toddler Event artwork stays in ../_private-staging (outside this repo).
+# After permission is confirmed: copy the approved WebP files into
+# assets/work/baby-toddler/ and delete the line below.
+assets/work/baby-toddler/
+
+# Never commit source decks or private staging copies
+*.pptx
+*.key
+BABY*.pdf
+_private-staging/
+staging/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
